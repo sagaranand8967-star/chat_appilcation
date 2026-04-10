@@ -1,121 +1,101 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { lazy, Suspense, useEffect } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { Loader } from "lucide-react";
+import { Toaster } from "react-hot-toast";
 
-function App() {
-  const [count, setCount] = useState(0)
+import Navbar from "./components/Navbar";
+import { useAuthStore } from "./store/useAuthStore";
+import { useThemeStore } from "./store/useThemeStore";
+import { useUIStore } from "./store/useUIStore";
+import { useMediaQuery } from "./hooks/useMediaQuery";
+
+// Lazy-loaded pages
+const HomePage = lazy(() => import("./pages/HomePage"));
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+const SignUpPage = lazy(() => import("./pages/SignUpPage"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+
+const FullPageSpinner = () => (
+  <div
+    className="flex items-center justify-center h-screen"
+    style={{ background: "#0a0f1e" }}
+  >
+    <div className="flex flex-col items-center gap-4">
+      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-xl shadow-indigo-500/30 animate-pulse">
+        <Loader className="w-7 h-7 text-white animate-spin" />
+      </div>
+      <p className="text-slate-500 text-sm font-medium">Loading Chatty...</p>
+    </div>
+  </div>
+);
+
+const App = () => {
+  const { authUser, checkAuth, isCheckingAuth } = useAuthStore();
+  const { theme } = useThemeStore();
+  const { setMobile } = useUIStore();
+  const isMobile = useMediaQuery("(max-width: 768px)");
+
+  useEffect(() => {
+    checkAuth();
+  }, [checkAuth]);
+
+  useEffect(() => {
+    setMobile(isMobile);
+  }, [isMobile, setMobile]);
+
+  if (isCheckingAuth && !authUser) {
+    return <FullPageSpinner />;
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div data-theme={theme} className="min-h-screen" style={{ background: "#0a0f1e", color: "#e2e8f0" }}>
+      <Navbar />
 
-      <div className="ticks"></div>
+      <AnimatePresence mode="wait">
+        <Suspense fallback={<FullPageSpinner />}>
+          <motion.main
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Routes>
+              <Route path="/" element={authUser ? <HomePage /> : <Navigate to="/login" />} />
+              <Route path="/signup" element={!authUser ? <SignUpPage /> : <Navigate to="/" />} />
+              <Route path="/login" element={!authUser ? <LoginPage /> : <Navigate to="/" />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/profile" element={authUser ? <ProfilePage /> : <Navigate to="/login" />} />
+            </Routes>
+          </motion.main>
+        </Suspense>
+      </AnimatePresence>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <Toaster
+        position="top-center"
+        toastOptions={{
+          duration: 3500,
+          style: {
+            background: "rgba(13, 21, 38, 0.95)",
+            color: "#e2e8f0",
+            border: "1px solid rgba(99, 102, 241, 0.2)",
+            borderRadius: "0.875rem",
+            fontSize: "0.875rem",
+            fontWeight: "500",
+            backdropFilter: "blur(16px)",
+            boxShadow: "0 8px 30px rgba(0,0,0,0.4)",
+          },
+          success: {
+            iconTheme: { primary: "#10b981", secondary: "#0a0f1e" },
+          },
+          error: {
+            iconTheme: { primary: "#ef4444", secondary: "#0a0f1e" },
+          },
+        }}
+      />
+    </div>
+  );
+};
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
-export default App
+export default App;
