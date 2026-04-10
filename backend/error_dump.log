@@ -1,0 +1,143 @@
+
+====
+Error: Must supply api_key
+    at ensureOption (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\cloudinary\lib\utils\ensureOption.js:19:13)
+    at Object.sign_request (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\cloudinary\lib\utils\index.js:1154:16)
+    at Object.process_request_params (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\cloudinary\lib\utils\index.js:1206:22)
+    at call_api (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\cloudinary\lib\uploader.js:488:18)
+    at Object.upload (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\cloudinary\lib\uploader.js:55:10)
+    at Object.upload (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\cloudinary\lib\utils\index.js:1405:21)
+    at Object.updateProfile (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:55:54)
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:20:41
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/asyncHandler.js:6:19
+    at Layer.handle [as handle_request] (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\layer.js:95:5)
+====
+
+====
+TypeError: Cannot read properties of undefined (reading 'map')
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/middleware/validate.middleware.js:10:40
+    at Layer.handle [as handle_request] (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\route.js:149:13)
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/middleware/auth.middleware.js:22:3
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+====
+
+====
+TypeError: Cannot read properties of undefined (reading 'map')
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/middleware/validate.middleware.js:10:40
+    at Layer.handle [as handle_request] (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\route.js:149:13)
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/middleware/auth.middleware.js:22:3
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+====
+
+====
+Error: Invalid email or password
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.login (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:36:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:10:16
+====
+
+====
+Error: Invalid email or password
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.login (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:36:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:10:16
+====
+
+====
+Error: Invalid email or password
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.login (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:36:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:10:16
+====
+
+====
+Error: Invalid email or password
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.login (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:41:22)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:10:16
+====
+
+====
+Error: Invalid email or password
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.login (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:36:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:10:16
+====
+
+====
+Error: User already exists with this email
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.signup (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:11:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:5:16
+====
+
+====
+Error: Validation failed
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/middleware/validate.middleware.js:14:20
+    at Layer.handle [as handle_request] (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\route.js:149:13)
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/middleware/auth.middleware.js:22:3
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+====
+
+====
+Invalid image file
+====
+
+====
+Error: Unauthorized - No token provided
+    at ApiError.unauthorized (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:13:12)
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/middleware/auth.middleware.js:10:20
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/asyncHandler.js:6:19
+    at Layer.handle [as handle_request] (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\index.js:280:10)
+====
+
+====
+Error: Unauthorized - No token provided
+    at ApiError.unauthorized (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:13:12)
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/middleware/auth.middleware.js:10:20
+    at file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/asyncHandler.js:6:19
+    at Layer.handle [as handle_request] (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\prave\OneDrive\Desktop\practise\chat_app\backend\node_modules\express\lib\router\index.js:280:10)
+====
+
+====
+Error: Invalid email or password
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.login (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:41:22)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:10:16
+====
+
+====
+Error: Invalid email or password
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.login (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:41:22)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:10:16
+====
+
+====
+Error: Invalid email or password
+    at ApiError.badRequest (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/utils/ApiError.js:10:12)
+    at Object.login (file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/services/auth.service.js:36:22)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/prave/OneDrive/Desktop/practise/chat_app/backend/src/controllers/auth.controllers.js:10:16
+====
