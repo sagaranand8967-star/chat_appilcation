@@ -7,7 +7,8 @@ export const generateToken = (userId, res) => {
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     httpOnly: true,
     secure: process.env.NODE_ENV !== "development",
-    sameSite: process.env.NODE_ENV === "development" ? "lax" : "strict",
+    // "none" + secure:true allows cross-origin cookie (required for Render/separate domain deployments)
+    sameSite: process.env.NODE_ENV === "development" ? "lax" : "none",
   });
 
   return token;
